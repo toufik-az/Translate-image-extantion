@@ -1,6 +1,6 @@
 # Manga Translator privacy policy
 
-Updated October 15, 2026.
+Updated December 24, 2026.
 
 Manga Translator recognizes text in website images and translates it using a service you choose. The extension does not run an analytics service or send crash reports to its developer.
 
@@ -8,11 +8,13 @@ Manga Translator recognizes text in website images and translates it using a ser
 
 When you enable translation, the extension downloads images from their original URLs and processes them locally with Tesseract in your browser. Visible images and the next five images can be processed automatically. Image requests go to the website or image host, which receives the image URL, your IP address, normal network request information, and the reading site's origin as the Referer when needed. Image URLs can include query parameters. The extension does not send image bytes to the translation provider.
 
+On Shonen Jump+ the extension reads visible manga canvases locally. When you drag a selection that cannot be read directly from an image, Firefox captures the selected rectangle of the tab for local OCR. The extension excludes these captures and canvas pixels from its persistent translation cache. Recognized text follows the translation settings below.
+
 English, French, and Arabic OCR models are included. Other languages download model files from `tessdata.projectnaptha.com`. That host receives the language-file request and normal network request information, but not the images or recognized text.
 
 ## Translation requests
 
-The extension sends recognized text, source and target languages, and request information to the selected service:
+The extension sends recognized text (including corrections you submit), source and target languages, and request information to the selected service:
 
 - Google Translate: `translate.googleapis.com`.
 - MyMemory: `api.mymemory.translated.net`.
@@ -28,6 +30,8 @@ Each provider controls its own processing and retention. A custom server can use
 ## Saved data
 
 Preferences, including language choices, provider, custom server URL, and a saved API key, use Firefox sync storage. They may synchronize through Firefox Sync according to your browser and account settings.
+
+Auto-translate choices for individual sites are stored locally by website origin (scheme, hostname and port). They apply to matching pages, including other tabs, and use your selected languages and translation service. Resetting preferences clears these site choices.
 
 If caching is enabled, image URLs, recognized text, translations, text coordinates, and timestamps are saved in local extension storage. The cache keeps up to 150 entries and uses the expiry selected in settings, from 1 to 30 days. OCR language files are cached locally by Tesseract.
 

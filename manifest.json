@@ -1,12 +1,12 @@
 {
   "manifest_version": 2,
   "name": "Manga Translator",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "Translate text in manga and manhwa images using OCR and free translation services",
 
   "browser_specific_settings": {
     "gecko": {
-      "id": "manga-translator@example.com",
+      "id": "{d8156a16-ab46-4096-9af6-993bb7bd5dfb}",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["websiteContent", "browsingActivity"],

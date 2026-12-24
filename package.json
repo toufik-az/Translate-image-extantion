@@ -1,6 +1,6 @@
 {
   "name": "manga-translator-firefox-extension",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "Firefox extension to translate manga and manhwa images using free OCR and translation services",
   "private": true,
   "scripts": {
@@ -31,7 +31,7 @@
   },
   "homepage": "https://github.com/toufik-az/Translate-image-extantion#readme",
   "firefox": {
-    "id": "manga-translator@example.com",
+    "id": "{d8156a16-ab46-4096-9af6-993bb7bd5dfb}",
     "strict_min_version": "140.0"
   }
 }

@@ -1,5 +1,5 @@
 'use strict';
-const keys = ['autoTranslate', 'sourceLang', 'targetLang', 'displayMode', 'verticalText', 'minImageSize', 'showBoundingBoxes', 'fontSize', 'overlayBgColor', 'textColor', 'overlayOpacity', 'fontFamily', 'translationAPI', 'customAPIUrl', 'apiKey', 'apiTimeout', 'enableCache', 'cacheExpiry'];
+const keys = ['autoTranslate', 'sourceLang', 'targetLang', 'displayMode', 'verticalText', 'ocrWorkers', 'minImageSize', 'showBoundingBoxes', 'fontSize', 'overlayBgColor', 'textColor', 'overlayOpacity', 'fontFamily', 'translationAPI', 'customAPIUrl', 'apiKey', 'apiTimeout', 'enableCache', 'cacheExpiry'];
 const $ = id => document.getElementById(id);
 function preview() { $('fontSizeValue').value = `${$('fontSize').value}px`; $('opacityValue').value = `${Math.round($('overlayOpacity').value * 100)}%`; $('libreBox').hidden = !$('translationAPI').value.startsWith('libretranslate'); $('customAPIUrl').disabled = $('translationAPI').value !== 'libretranslate-custom'; }
 async function load() { const values = await browser.storage.sync.get(MangaCore.DEFAULTS); for (const key of keys) { const input = $(key); if (input.type === 'checkbox') input.checked = values[key]; else input.value = values[key]; } preview(); }
@@ -19,5 +19,9 @@ $('settingsForm').addEventListener('submit', async e => {
 });
 for (const key of ['fontSize', 'overlayOpacity', 'translationAPI']) $(key).addEventListener('input', preview);
 $('clearCache').addEventListener('click', async () => { try { await browser.storage.local.remove('translationCache'); status('Translation cache cleared.'); } catch (e) { status(e.message); } });
-$('reset').addEventListener('click', async () => { try { await browser.storage.sync.set(MangaCore.DEFAULTS); await load(); status('Defaults restored.'); } catch (e) { status(e.message); } });
+$('reset').addEventListener('click', async () => { try { await browser.storage.sync.set(MangaCore.DEFAULTS);
+  const local = await browser.storage.local.get();
+  const sites = Object.keys(local).filter(key => key.startsWith('autoSite:'));
+  if (sites.length) await browser.storage.local.remove(sites);
+  await load(); status('Defaults restored.'); } catch (e) { status(e.message); } });
 load().catch(e => status(e.message));

@@ -1,5 +1,7 @@
 # Local testing and guides
-/tests/
+/tests/*
+!/tests/*.test.js
+!/tests/firefox_auto.py
 /TESTING.md
 /QUICKSTART.md
 /.test-artifacts/

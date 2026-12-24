@@ -1,12 +1,12 @@
 'use strict';
 const $ = id => document.getElementById(id);
-let tabId, current = {}, preferences;
+let tabId, siteKey, current = {}, preferences;
 async function send(action) { return browser.tabs.sendMessage(tabId, typeof action === 'string' ? { action } : action); }
 function mode(value) { for (const b of document.querySelectorAll('[data-mode]')) { const selected = b.dataset.mode === value; b.classList.toggle('active', selected); b.setAttribute('aria-pressed', selected); } }
 function render(state) {
   current = state; $('auto').checked = !!state.isActive; $('auto').disabled = false;
   const s = state.stats || { total: 0, processed: 0, failed: 0 };
-  $('status').textContent = state.isProcessing ? 'Translating…' : state.isActive ? 'Ready as you scroll' : 'Ready';
+  $('status').textContent = state.isProcessing ? (state.inFlight > 1 ? 'Processing ' + state.inFlight + ' images…' : 'Translating…') : state.isActive ? 'Ready as you scroll' : 'Ready';
   $('count').textContent = state.isActive ? `${s.processed} / ${s.total} images` : '';
   $('message').textContent = state.error || state.message || 'Choose the source language and turn on translation.';
   $('progress').hidden = !state.isProcessing;
@@ -17,11 +17,30 @@ function render(state) {
 }
 function showError(e) { $('message').textContent = e.message; $('status').textContent = 'Could not translate'; $('auto').disabled = false; $('auto').checked = !!current.isActive; }
 async function init() {
-  tabId = (await browser.tabs.query({ active: true, currentWindow: true }))[0]?.id;
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  tabId = tab?.id;
+  siteKey = MangaCore.siteKey(tab?.url);
   preferences = await browser.storage.sync.get(MangaCore.DEFAULTS);
   $('sourceLang').value = preferences.sourceLang; $('targetLang').value = preferences.targetLang; mode(preferences.displayMode);
-  try { render(await send('getState')); } catch { showError(new Error('Open a manga chapter and refresh it after reloading the extension.')); }
+  try {
+    render(await send('getState'));
+    if (siteKey) {
+      $('siteName').textContent = new URL(tab.url).host;
+      $('siteAuto').checked = (await browser.storage.local.get(siteKey))[siteKey] ?? preferences.autoTranslate;
+      $('siteRow').hidden = false;
+      $('siteAuto').disabled = false;
+    }
+  } catch { showError(new Error('Open a manga chapter and refresh it after reloading the extension.')); }
 }
+$('siteAuto').addEventListener('change', async () => {
+  const input = $('siteAuto'), enabled = input.checked;
+  input.disabled = true;
+  try {
+    if (enabled === preferences.autoTranslate) await browser.storage.local.remove(siteKey);
+    else await browser.storage.local.set({ [siteKey]: enabled });
+  } catch (e) { input.checked = !enabled; showError(e); }
+  finally { input.disabled = false; }
+});
 $('auto').addEventListener('change', async () => {
   const enabled = $('auto').checked; $('auto').disabled = true;
   try { await send(enabled ? { action: 'startTranslation', settings: await browser.storage.sync.get(MangaCore.DEFAULTS) } : 'stopTranslation'); render(await send('getState')); } catch (e) { showError(e); }
