@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="48" viewBox="0 0 252 48" role="img" aria-label="Download for Firefox">
+  <rect width="252" height="48" rx="9" fill="#185abc"/>
+  <path d="M26 13v15m-6-6 6 6 6-6M16 29v5h20v-5" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="30" fill="white" font-family="Arial, sans-serif" font-weight="bold" font-size="17">Download for Firefox</text>
+</svg>

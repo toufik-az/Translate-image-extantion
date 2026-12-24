@@ -1,5 +1,9 @@
 # Manga Translator
 
+[![Download for Firefox](docs/download-firefox.svg)](https://github.com/toufik-az/Translate-image-extantion/releases/latest/download/manga-translator.xpi)
+
+Mozilla-signed extension · Firefox 140+ on desktop · [Installation instructions](#install-in-firefox) · [Release notes](https://github.com/toufik-az/Translate-image-extantion/releases/latest)
+
 Manga Translator is a Firefox extension for reading manga and webtoons in another language. It finds text inside images and places the translation over the speech bubbles. You can also switch to a reading panel if you prefer a plain text view.
 
 English, French, and Arabic text recognition works out of the box. Japanese, Korean, Chinese, and a multilingual mode are available too, with language files downloaded on first use. Translation requires an internet connection.
@@ -29,20 +33,16 @@ Choose **Translate this page** for a single tab or **Auto-translate this site** 
 
 ## Install in Firefox
 
-You'll need Firefox 140 or newer. Firefox shows the extension's data-transmission permissions during installation.
+1. [Download the signed manga-translator.xpi](https://github.com/toufik-az/Translate-image-extantion/releases/latest/download/manga-translator.xpi). If Firefox offers to install it, review the permissions and confirm.
+2. If the file downloads instead, open `about:addons` in Firefox, click the gear icon, choose **Install Add-on From File** and select the downloaded XPI.
+3. Open or refresh a chapter, click the extension icon, and choose **Translate from** and **Translate to**.
+4. Turn on **Translate this page** for the current tab or **Auto-translate this site** for matching tabs and future visits.
 
-1. Download this repository using **Code → Download ZIP**, then extract it. You can also clone it with Git.
-2. Open `about:debugging#/runtime/this-firefox` in Firefox.
-3. Click **Load Temporary Add-on** and select `manifest.json` from the extracted folder.
-4. Open a manga chapter, or refresh one you already have open.
-5. Click the extension icon. Set **Translate from** to the language printed in the images, choose **Translate to**, and turn on **Translate this page**.
-6. Enable **Auto-translate this site** to translate matching tabs, new chapters and return visits automatically. The site choice stays on this device and overrides the all-sites default in Advanced settings. Pause a single tab with **Translate this page**. Resetting preferences removes all site choices.
+**To update**, download the latest XPI from the same link and install it over the previous version. This GitHub release requires manual updates.
+
+The site choice stays on this device and overrides the all-sites default in Advanced settings. Pause a single tab with **Translate this page**. Resetting preferences removes all site choices.
 
 For an English chapter you want to read in Arabic, choose English as the source and Arabic as the target. Choosing a specific source language is usually faster and more reliable than the multilingual option.
-
-Firefox removes temporary add-ons when it closes. Load the extension again after restarting. A permanent installation requires a package signed by Mozilla.
-
-To install permanently, submit the built XPI through [Mozilla's Add-on Developer Hub](https://addons.mozilla.org/developers/addon/submit/distribution). Choose **On your own** if you want a signed file without a public store listing. After validation and signing, download the signed XPI. In Firefox, open `about:addons`, click the gear menu, choose **Install Add-on From File**, and select that signed file. The unsigned package generated locally cannot install permanently in regular Firefox. See [Mozilla's submission guide](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/) for the full process.
 
 ## While you're reading
 
@@ -86,6 +86,10 @@ npm run package
 This creates `dist/manga-translator-3.2.0.xpi` with the extension code and OCR files. The package still needs Mozilla signing for permanent Firefox installation. You can load `manifest.json` directly while developing; the extension doesn't need an npm install.
 
 The extension ID in `manifest.json` identifies this project to Firefox and Mozilla's signing service. Keep it unchanged when submitting updates. For an existing submission, use its **Upload a New Version** action rather than creating another add-on.
+
+For development, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `manifest.json`. Firefox removes temporary extensions on restart.
+
+For a release, [submit the built XPI to Mozilla for signing](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/). Attach the signed file to the latest GitHub release as `manga-translator.xpi` so the download button keeps working.
 
 ## Regression checks
 
